@@ -18,7 +18,7 @@ export class ConversationService {
         const user = this.userService.username();
         return this.all()
             .filter((c) => c.owner === user)
-            .sort((a, b) => b.createdAt.localCompare(a.createdAt));
+            .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     });
 
     constructor() {
@@ -58,6 +58,7 @@ export class ConversationService {
                 return { ...c, messages };
             }),
         );
+        return messages;
     }
 
     replaceFrom(conversationId: string, messageId: string, message: Message): Message[] {
