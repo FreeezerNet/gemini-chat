@@ -1,0 +1,11 @@
+<form class="message-form" [formGroup]="form" (ngSubmit)="submit()">
+  <textarea
+    formControlName="text"
+    rows="3"
+    placeholder="Ask Gemini anything… (Enter to send, Shift+Enter for a new line)"
+    (keydown.enter)="onEnter($event)"
+  ></textarea>
+  <button type="submit" [disabled]="disabled() || form.invalid">
+    {{ disabled() ? 'Waiting…' : 'Send' }}
+  </button>
+</form>

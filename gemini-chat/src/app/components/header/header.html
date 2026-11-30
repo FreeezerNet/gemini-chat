@@ -1,0 +1,12 @@
+<header class="app-header">
+  <a routerLink="/" class="brand">✨ Gemini Chat</a>
+  @if (username(); as name) {
+    <nav>
+      <a routerLink="/conversations" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Conversations
+      </a>
+      <span>👤 {{ name }}</span>
+      <button type="button" class="secondary" (click)="changeUser.emit()">Change user</button>
+    </nav>
+  }
+</header>

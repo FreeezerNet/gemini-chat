@@ -1,0 +1,23 @@
+<article class="bubble" [class.user]="message().role === 'user'" [class.model]="message().role === 'model'">
+  <header class="bubble-header">
+    <span>{{ message().role === 'user' ? 'You' : 'Gemini' }}</span>
+    <time>{{ message().createdAt | date: 'short' }}</time>
+  </header>
+
+  @if (editing()) {
+    <textarea rows="4" [value]="draft()" (input)="onDraftInput($event)"></textarea>
+    <div class="actions">
+      <button type="button" (click)="save()" [disabled]="!draft().trim()">Save &amp; resend</button>
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    </div>
+  } @else {
+    @if (message().role === 'model') {
+      <app-markdown-view [text]="message().text" />
+    } @else {
+      <p class="user-text">{{ message().text }}</p>
+      @if (canEdit()) {
+        <button type="button" class="link" (click)="startEdit()">✏️ Edit</button>
+      }
+    }
+  }
+</article>

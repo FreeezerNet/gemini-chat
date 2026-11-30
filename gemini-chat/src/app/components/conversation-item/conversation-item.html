@@ -1,0 +1,9 @@
+<div class="conversation-item">
+  <a [routerLink]="['/conversations', conversation().id]">
+    <strong>{{ conversation().title }}</strong>
+    <span class="meta">
+      Created {{ conversation().createdAt | date: 'medium' }} · {{ conversation().messages.length }} message(s)
+    </span>
+  </a>
+  <button type="button" class="secondary" (click)="remove.emit()">Delete</button>
+</div>

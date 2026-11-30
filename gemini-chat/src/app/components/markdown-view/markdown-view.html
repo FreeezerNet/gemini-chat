@@ -1,0 +1,9 @@
+<div class="markdown">
+  @for (segment of segments(); track $index) {
+    @if (segment.kind === 'code') {
+      <app-code-block [code]="segment.code" [lang]="segment.lang" />
+    } @else {
+      <div [innerHTML]="segment.html"></div>
+    }
+  }
+</div>
