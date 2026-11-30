@@ -1,0 +1,32 @@
+<section class="card">
+  <h1>Welcome to Gemini Chat</h1>
+
+  @if (currentUser(); as user) {
+    <p>
+      You are signed in as <strong>{{ user }}</strong>.
+      <a routerLink="/conversations">Go to your conversations →</a>
+    </p>
+    <p class="muted">Or sign in with another name:</p>
+  } @else {
+    <p class="muted">Choose a name to start chatting with Gemini.</p>
+  }
+
+  <form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label for="username">Your name</label>
+      <input id="username" formControlName="name" placeholder="e.g. Alice" maxlength="30" />
+    </div>
+
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="error">
+        @if (form.controls.name.hasError('required')) {
+          Name is required.
+        } @else {
+          Name must be between 2 and 30 characters.
+        }
+      </p>
+    }
+
+    <button type="submit" [disabled]="form.invalid">Start</button>
+  </form>
+</section>

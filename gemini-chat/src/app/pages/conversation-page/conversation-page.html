@@ -1,0 +1,28 @@
+@if (conversation(); as conv) {
+  <div class="conversation-header">
+    <a routerLink="/conversations">← All conversations</a>
+    <h1>{{ conv.title }}</h1>
+    <app-search-box placeholder="Search in this conversation…" (search)="searchTerm.set($event)" />
+  </div>
+
+  <div class="messages">
+    @for (message of visibleMessages(); track message.id) {
+      <app-message-bubble [message]="message" [canEdit]="!isLoading()" (edit)="edit(message.id, $event)" />
+    } @empty {
+      <p class="muted">
+        {{ searchTerm() ? 'No message matches your search.' : 'Say hello to Gemini 👋' }}
+      </p>
+    }
+
+    @if (isLoading()) {
+      <p class="loading">Gemini is thinking…</p>
+    }
+    @if (errorMessage(); as error) {
+      <p class="error">⚠️ {{ error }}</p>
+    }
+  </div>
+
+  <app-message-form [disabled]="isLoading()" (send)="send($event)" />
+} @else {
+  <p>Conversation not found. <a routerLink="/conversations">Back to the list</a></p>
+}

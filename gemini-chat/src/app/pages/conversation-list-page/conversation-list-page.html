@@ -1,0 +1,27 @@
+<section>
+  <h1>Your conversations</h1>
+
+  <form class="inline-form" [formGroup]="form" (ngSubmit)="create()">
+    <input formControlName="title" placeholder="Conversation name (optional)" maxlength="80" />
+    <button type="submit">+ New conversation</button>
+  </form>
+
+  <app-search-box
+    placeholder="Search all conversations (name or messages)…"
+    (search)="searchTerm.set($event)"
+  />
+
+  <ul class="conversation-list">
+    @for (conversation of results(); track conversation.id) {
+      <li>
+        <app-conversation-item [conversation]="conversation" (remove)="remove(conversation.id)" />
+      </li>
+    } @empty {
+      @if (searchTerm()) {
+        <p class="muted">No conversation matches “{{ searchTerm() }}”.</p>
+      } @else {
+        <p class="muted">No conversation yet. Create your first one!</p>
+      }
+    }
+  </ul>
+</section>
